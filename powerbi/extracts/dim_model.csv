@@ -1,0 +1,5 @@
+model_key,model_name,provider
+1,claude-haiku,Anthropic
+2,claude-sonnet,Anthropic
+3,gpt-4o,OpenAI
+4,gpt-4o-mini,OpenAI

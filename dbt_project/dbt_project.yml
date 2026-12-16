@@ -1,0 +1,12 @@
+name: llm_observability
+version: "1.0.0"
+config-version: 2
+profile: llm_observability
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  llm_observability:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,40 @@
+version: 2
+models:
+  - name: stg_traces
+    description: Deduplicated, typed LLM traces. One row per trace_id.
+    columns:
+      - name: trace_id
+        tests: [unique, not_null]
+      - name: model
+        tests: [not_null]
+      - name: total_cost_usd
+        tests: [not_null]
+      - name: status
+        tests:
+          - accepted_values: {values: ['OK', 'ERROR']}
+  - name: fct_llm_calls
+    description: "Fact table. Grain: one row per LLM call (trace)."
+    columns:
+      - name: trace_id
+        tests: [unique, not_null]
+      - name: model_key
+        tests:
+          - relationships: {to: ref('dim_model'), field: model_key}
+      - name: use_case_key
+        tests:
+          - relationships: {to: ref('dim_use_case'), field: use_case_key}
+      - name: quality_score
+        tests:
+          - score_between_0_and_1
+  - name: dim_model
+    columns:
+      - name: model_key
+        tests: [unique, not_null]
+  - name: dim_use_case
+    columns:
+      - name: use_case_key
+        tests: [unique, not_null]
+  - name: mart_daily_cost
+    columns:
+      - name: call_date
+        tests: [unique, not_null]
